@@ -1,0 +1,308 @@
+---
+title: "draft_stat"
+author: "DEKERLE_Louis"
+date: "2026-06-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r LIBRARIES, include = FALSE}
+
+library(tidyverse) #create tibble to go in gt
+library(gt) # make nice tables 
+
+```
+
+Input the data 
+```{r DATA}
+
+# dry season 
+data_dry = read.csv("DATA/raw/DRY_micro_hab_&_behaviour_2025.csv", sep = ";", header = T,)  
+data_dry_mic = data_dry[(data_dry$microhab != ""),] # remove empty lines for micro-habitat 
+data_dry_bba = data_dry[(data_dry$b_b_a != ""),] # remove empty lines for b_b_a
+
+# rainy season 
+data_rain = read.csv("DATA/raw/RAIN_micro_hab_&_behaviour_2025.csv", sep = ";", header = T,)
+data_rain_mic = data_rain[(data_rain$microhab != ""),] # remove empty lines for micro-habitat 
+data_rain_bba = data_rain[(data_rain$b_b_a != ""),] # remove empty lines for b_b_a
+
+# DATASETS BY SITES 
+## dry season 
+### microhabitat 
+data_dry_mic_M = data_dry_mic[(data_dry_mic$site == "salaya"),]
+data_dry_mic_P = data_dry_mic[(data_dry_mic$site == "phutthamonthon"),]
+
+### behaviour
+data_dry_bba_M = data_dry_bba[(data_dry_bba$site == "salaya"),]
+data_dry_bba_P = data_dry_bba[(data_dry_bba$site == "phutthamonthon"),]
+
+## rainy season 
+### microhabitat 
+data_rain_mic_M = data_rain_mic[(data_rain_mic$site == "salaya"),]
+data_rain_mic_P = data_rain_mic[(data_rain_mic$site == "phutthamonthon"),]
+
+### behaviour
+data_rain_bba_M = data_rain_bba[(data_rain_bba$site == "salaya"),]
+data_rain_bba_P = data_rain_bba[(data_rain_bba$site == "phutthamonthon"),]
+
+```
+
+######### BOTH SITES 
+
+Microhabitat table dry season 2025
+```{r microhab table DRY}
+
+tab_dry_mic = data_dry_mic |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_mic = gt(tab_dry_mic)
+
+tab_dry_mic <-
+  tab_dry_mic |>
+  tab_header(
+    title = "Microhabitat use dry season 2025",
+    subtitle = "147 monitors out of 179 had micro-habitat assessed in dry season 2025 sampling"
+  )
+
+tab_dry_mic
+```
+
+Microhabitat table rainy season 2025
+```{r microhab table RAIN}
+
+tab_rain_mic = data_rain_mic |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_mic = gt(tab_rain_mic)
+
+tab_rain_mic <-
+  tab_rain_mic |>
+  tab_header(
+    title = "Microhabitat use rainy season 2025",
+    subtitle = "148 monitors out of 148 had micro-habitat assessed in rainy season 2025 sampling"
+  )
+
+tab_rain_mic
+```
+
+Behaviour table dry season 2025
+```{r behaviour table DRY}
+
+tab_dry_bba = data_dry_bba |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_bba = gt(tab_dry_bba)
+
+tab_dry_bba <-
+  tab_dry_bba |>
+  tab_header(
+    title = "Behaviour when encountered dry season 2025",
+    subtitle = "113 monitors out of 179 had micro-habitat assessed in dry season 2025 sampling"
+  )
+
+tab_dry_bba
+
+```
+
+Behaviour table rainy season 2025
+```{r behaviour table RAIN}
+
+tab_rain_bba = data_rain_bba |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_bba = gt(tab_rain_bba)
+
+tab_rain_bba <-
+  tab_rain_bba |>
+  tab_header(
+    title = "Behaviour when encountered rainy season 2025",
+    subtitle = "148 monitors out of 148 had micro-habitat assessed in rainy season 2025 sampling"
+  )
+
+tab_rain_bba
+```
+
+#### SEPARATING SITES : DRY SEASON 
+
+Microhabitat table Mahidol dry season 2025
+
+```{r microhab table Mahidol DRY}
+
+tab_dry_mic_M = data_dry_mic_M |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_mic_M = gt(tab_dry_mic_M)
+
+tab_dry_mic_M <-
+  tab_dry_mic_M |>
+  tab_header(
+    title = "Microhabitat use in Mahidol dry season 2025",
+    subtitle = "91 monitors out of 98 had micro-habitat assessed in Mahidol during dry season 2025 sampling"
+  )
+
+tab_dry_mic_M
+```
+
+Microhabitat table Phutthamonthon dry season 2025
+
+```{r microhab table Phutthamonthon DRY}
+
+tab_dry_mic_P = data_dry_mic_P |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_mic_P = gt(tab_dry_mic_P)
+
+tab_dry_mic_P <-
+  tab_dry_mic_P |>
+  tab_header(
+    title = "Microhabitat use in Phutthamonthon dry season 2025",
+    subtitle = "56 monitors out of 81 had micro-habitat assessed in Phutthamonthon during dry season 2025 sampling"
+  )
+
+tab_dry_mic_P
+```
+
+Behaviour table Mahidol dry season 2025
+
+```{r behaviour table Mahidol DRY}
+
+tab_dry_bba_M = data_dry_bba_M |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_bba_M = gt(tab_dry_bba_M)
+
+tab_dry_bba_M <-
+  tab_dry_bba_M |>
+  tab_header(
+    title = "Behaviour when encountered in Mahidol dry season 2025",
+    subtitle = "71 monitors out of 98 had micro-habitat assessed in Mahidol dry season 2025 sampling"
+  )
+
+tab_dry_bba_M
+
+```
+
+
+Behaviour table Phutthamonthon dry season 2025
+
+```{r behaviour table Phutthamonthon DRY}
+
+tab_dry_bba_P = data_dry_bba_P |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_dry_bba_P = gt(tab_dry_bba_P)
+
+tab_dry_bba_P <-
+  tab_dry_bba_P |>
+  tab_header(
+    title = "Behaviour when encountered in Phutthamonthon dry season 2025",
+    subtitle = "42 monitors out of 81 had micro-habitat assessed in Putthmonthon dry season 2025 sampling"
+  )
+
+tab_dry_bba_P
+
+```
+
+#### SEPARATING SITES : RAINY SEASON 
+
+Microhabitat table Mahidol rainy season 2025
+
+```{r microhab table Mahidol RAINY}
+
+tab_rain_mic_M = data_rain_mic_M |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_mic_M = gt(tab_rain_mic_M)
+
+tab_rain_mic_M <-
+  tab_rain_mic_M |>
+  tab_header(
+    title = "Microhabitat use in Mahidol rainy season 2025",
+    subtitle = "68 monitors out of 68 had micro-habitat assessed in Mahidol during rainy season 2025 sampling"
+  )
+
+tab_rain_mic_M
+```
+
+Microhabitat table Phutthamonthon rainy season 2025
+
+
+```{r microhab table Phutthamonthon RAINY}
+
+tab_rain_mic_P = data_rain_mic_P |> # dataset
+  group_by(microhab) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_mic_P = gt(tab_rain_mic_P)
+
+tab_rain_mic_P <-
+  tab_rain_mic_P |>
+  tab_header(
+    title = "Microhabitat use in Phutthamonthon rainy season 2025",
+    subtitle = "80 monitors out of 80 had micro-habitat assessed in Mahidol during rainy season 2025 sampling"
+  )
+
+tab_rain_mic_P
+```
+
+Behaviour table Mahidol rainy season 2025
+
+```{r behaviour table Mahidol RAIN}
+
+tab_rain_bba_M = data_rain_bba_M |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_bba_M = gt(tab_rain_bba_M)
+
+tab_rain_bba_M <-
+  tab_rain_bba_M |>
+  tab_header(
+    title = "Behaviour when encountered in Mahidol rainy season 2025",
+    subtitle = "68 monitors out of 68 had micro-habitat assessed in Mahidol rainy season 2025 sampling"
+  )
+
+tab_rain_bba_M
+
+```
+
+Behaviour table Phutthamonthon rainy season 2025
+
+```{r behaviour table Phutthamonthon RAIN}
+
+tab_rain_bba_P = data_rain_bba_P |> # dataset
+  group_by(b_b_a) |> # grouping variable 
+  summarize(count = n()) # sum by categories of the grouping variable 
+
+tab_rain_bba_P = gt(tab_rain_bba_P)
+
+tab_rain_bba_P <-
+  tab_rain_bba_P |>
+  tab_header(
+    title = "Behaviour when encountered in Phutthamonthon rainy season 2025",
+    subtitle = "80 monitors out of 80 had micro-habitat assessed in Phutthamonthon rainy season 2025 sampling"
+  )
+
+tab_rain_bba_P
+
+```
+
+COMMENTS: 
+- I remember assessing microhab and behaviour of most monitors but not every one of them (especially for behaviour I think) so there may be a bias there 
+  => big diffenreces in proportions between seen and assessed between rainy and dry season across sites 
+- I didn't have real categories for these variables last year so I assigned every observation from my recollection so there may be mistake (especially basking VS resting and roaming VS foraging). 
+- we may want to merge some categories together or create an "other" category for some rare behavior or microhabitat. 
+- do we plan to compare Mahidol and Phutthamonthon with Lumphini considering we will only have rainy season for Lumphini? 
+- the sample size seems quite different between Mahidol and Phutthamonthon. 
